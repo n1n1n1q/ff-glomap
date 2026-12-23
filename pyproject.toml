@@ -1,0 +1,56 @@
+[project]
+name = "ffglomap"
+version = "0.1.0"
+description = "Reliability-aware use of monocular depth priors in global Structure-from-Motion"
+readme = "README.md"
+requires-python = "==3.12.*"
+dependencies = [
+    "h5py==3.16.0",
+    "numpy==2.5.5",
+    "pillow==13.0.0",
+    "pycolmap==4.2.1",
+    "scipy==1.18.1",
+]
+
+[project.optional-dependencies]
+# Networks and the depth-aware solver. Needed from step 4 on, not by the loaders or the evaluation.
+priors = [
+    "lomatch",
+    "moge",
+    "poselib",
+    "torch==2.15.0",
+    "torchvision==0.29.2",
+]
+
+[dependency-groups]
+dev = ["matplotlib==3.11.2", "pytest==9.2.0", "ruff"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ffglomap"]
+
+[tool.uv]
+# MoGe asks for training and demo packages that inference does not use; flex-gemm has no macOS build.
+exclude-dependencies = ["flex-gemm", "gradio", "pipeline"]
+
+# LoMa redirects torch to a CUDA-only index, which would break macOS. PyPI's Linux wheels include CUDA.
+no-sources-package = ["torch", "torchvision"]
+
+[tool.uv.sources]
+lomatch = { git = "https://github.com/davnords/LoMa.git", rev = "ecc947d44ddc9d50387e887bbedc743d65ffac00" }
+moge = { git = "https://github.com/microsoft/MoGe.git", rev = "74fbce054ebed49800de42d0ad0e83495065719a" }
+# RePoseD's fork: the only PoseLib build with the monocular-depth solvers.
+poselib = { git = "https://github.com/kocurvik/PoseLib.git", rev = "93ed23073edccee478fb001052486cc73116ce1d" }
+
+[tool.uv.extra-build-dependencies]
+poselib = ["cmake", "ninja"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["data: needs the datasets on disk (skipped when they are missing)"]
+
+[tool.ruff]
+line-length = 110

@@ -1,0 +1,86 @@
+{
+  "seed": 2026,
+  "created": "2026-11-22",
+  "eth3d": {
+    "dev": [
+      "courtyard",
+      "delivery_area",
+      "lecture_room",
+      "living_room",
+      "observatory",
+      "playground",
+      "terrains"
+    ],
+    "test": [
+      "door",
+      "electro",
+      "exhibition_hall",
+      "facade",
+      "kicker",
+      "lounge",
+      "meadow",
+      "office",
+      "old_computer",
+      "pipes",
+      "relief",
+      "relief_2",
+      "statue",
+      "terrace",
+      "terrace_2"
+    ],
+    "dev_gt_depth": [
+      "courtyard",
+      "delivery_area",
+      "playground",
+      "terrains"
+    ],
+    "dev_no_gt_depth": [
+      "lecture_room",
+      "living_room",
+      "observatory"
+    ],
+    "test_gt_depth": [
+      "electro",
+      "facade",
+      "kicker",
+      "meadow",
+      "office",
+      "pipes",
+      "relief",
+      "relief_2",
+      "terrace"
+    ],
+    "test_no_gt_depth": [
+      "door",
+      "exhibition_hall",
+      "lounge",
+      "old_computer",
+      "statue",
+      "terrace_2"
+    ]
+  },
+  "imc2021": {
+    "dev": [
+      "british_museum",
+      "florence_cathedral_side",
+      "mount_rushmore"
+    ],
+    "test": [
+      "lincoln_memorial_statue",
+      "london_bridge",
+      "milan_cathedral",
+      "piazza_san_marco",
+      "sagrada_familia",
+      "st_pauls_cathedral"
+    ]
+  },
+  "notes": [
+    "Frozen before any result exists for any scene. Test scenes must not be used for any design choice; any change needs a logged reason in README.md.",
+    "ETH3D: 25 high-res multi-view scenes minus bridge, botanical_garden, boulders = 22 (matches the DGSfM paper count).",
+    "ETH3D split stratified by GT depth: 4 of 13 training (GT-depth) scenes and 3 of 9 test-benchmark scenes go to dev, via numpy default_rng(2026), GT stratum sampled first, each stratum sorted alphabetically before rng.choice(len, size=k, replace=False).",
+    "IMC2021: fresh default_rng(2026), 3 of 9 landmarks (sorted) to dev.",
+    "courtyard is included, but DGSfM's released code (run_sfm_colmapdb.py:135) additionally skips it; report it separately when comparing against DGSfM's published numbers.",
+    "AUSE / reliability-signal scoring needs GT depth, so on the test side it is computed on test_gt_depth only (9 scenes).",
+    "Generated with numpy 2.5.5."
+  ]
+}
