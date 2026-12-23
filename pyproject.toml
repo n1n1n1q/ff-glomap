@@ -23,7 +23,7 @@ priors = [
 ]
 
 [dependency-groups]
-dev = ["matplotlib==3.11.2", "pytest==9.2.0", "ruff"]
+dev = ["marimo==0.26.1", "matplotlib==3.11.2", "pandas==3.1.2", "pre-commit==4.7.0", "pytest==9.2.0", "ruff==0.17.8"]
 
 [build-system]
 requires = ["hatchling"]
@@ -54,3 +54,8 @@ markers = ["data: needs the datasets on disk (skipped when they are missing)"]
 
 [tool.ruff]
 line-length = 110
+
+[tool.ruff.lint]
+# on top of ruff's defaults: unused arguments, likely bugs, style, numpy, pytest, pathlib, simplifications
+extend-select = ["ARG", "B", "E", "NPY", "PT", "PTH", "SIM", "UP", "W"]
+ignore = ["E501"]  # line length: the formatter wraps code, and text may run over

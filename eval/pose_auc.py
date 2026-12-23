@@ -1,6 +1,7 @@
 """
 Relative-pose AUC, as in COLMAP's own benchmark (benchmark/reconstruction/evaluation/utils.py, version 4.2.1).
 """
+
 from argparse import ArgumentParser
 from itertools import permutations
 from pathlib import Path
@@ -42,8 +43,9 @@ def relative_pose_error(est: pycolmap.Rigid3d, gt: pycolmap.Rigid3d, position_ac
     return max(rotation, angle_deg(est.translation, gt.translation))
 
 
-def pose_errors(gt: pycolmap.Reconstruction, models: list[pycolmap.Reconstruction],
-                position_accuracy: float) -> np.ndarray:
+def pose_errors(
+    gt: pycolmap.Reconstruction, models: list[pycolmap.Reconstruction], position_accuracy: float
+) -> np.ndarray:
     """
     Errors of all ordered pairs of ground-truth images. A pair that no model contains gets 180 degrees.
 

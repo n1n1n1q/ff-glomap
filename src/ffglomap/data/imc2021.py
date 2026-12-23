@@ -37,10 +37,14 @@ def load_bag(bag: str, allow_test: bool = False) -> pycolmap.Reconstruction:
         with h5py.File(root / "calibration" / f"calibration_{Path(name).stem}.h5") as f:
             K, R, t = f["K"][()], f["R"][()], f["T"][()].reshape(3)
         w, h = Image.open(root / "images" / name).size
-        rec.add_camera_with_trivial_rig(pycolmap.Camera(
-            camera_id=i, model="PINHOLE", width=w, height=h, params=[K[0, 0], K[1, 1], K[0, 2], K[1, 2]]))
-        rec.add_image_with_trivial_frame(pycolmap.Image(name=name, camera_id=i, image_id=i),
-                                         pycolmap.Rigid3d(pycolmap.Rotation3d(R), t))
+        rec.add_camera_with_trivial_rig(
+            pycolmap.Camera(
+                camera_id=i, model="PINHOLE", width=w, height=h, params=[K[0, 0], K[1, 1], K[0, 2], K[1, 2]]
+            )
+        )
+        rec.add_image_with_trivial_frame(
+            pycolmap.Image(name=name, camera_id=i, image_id=i), pycolmap.Rigid3d(pycolmap.Rotation3d(R), t)
+        )
     return rec
 
 

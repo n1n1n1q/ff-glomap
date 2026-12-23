@@ -1,5 +1,6 @@
 #!/bin/sh
 # Create or update .venv. Run this instead of a bare `uv sync`.
+# Compiling PoseLib needs a C++ compiler and Eigen 3 (Ubuntu: libeigen3-dev, macOS: brew install eigen).
 set -eu
 cd "$(dirname "$0")/.."
 uv sync --extra priors
@@ -13,3 +14,4 @@ if [ "$(uname)" = Darwin ]; then
     ln -sf ../../torch/lib/libomp.dylib "$site/pycolmap/.dylibs/libomp.dylib"
 fi
 .venv/bin/python -c "import torch, pycolmap, poselib, loma, moge.model.v2; print('environment OK: torch', torch.__version__, '| pycolmap', pycolmap.__version__)"
+.venv/bin/pre-commit install  # checks run on every git commit

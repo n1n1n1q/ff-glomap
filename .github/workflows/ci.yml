@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          version: 0.13.6
+      - run: uvx pre-commit@4.7.0 run --all-files --show-diff-on-failure
+
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          version: 0.13.6
+      - run: uv sync --locked  # without the networks: torch alone is several GB
+      - name: Import everything
+        run: uv run --no-sync python -c "import ffglomap.paths, ffglomap.data; print(ffglomap.data.split.scenes('eth3d'))"
+      - name: Command line of the evaluation
+        run: uv run --no-sync python eval/pose_auc.py --help
+      - name: Tests (those that need the datasets are skipped)
+        if: hashFiles('tests/**') != ''  # tests/ is in .gitignore for now
+        run: uv run --no-sync pytest

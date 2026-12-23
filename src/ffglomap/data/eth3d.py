@@ -37,8 +37,9 @@ def _original_cameras(root: Path) -> dict[str, pycolmap.Camera]:
     return {Path(im.name).name: rec.cameras[im.camera_id] for im in rec.images.values()}
 
 
-def load_depth(scene: str, name: str, camera: pycolmap.Camera, long_side: int = 1600,
-               allow_test: bool = False) -> np.ndarray:
+def load_depth(
+    scene: str, name: str, camera: pycolmap.Camera, long_side: int = 1600, allow_test: bool = False
+) -> np.ndarray:
     """
     Laser z-depth of an undistorted image, (H, W) float32, NaN where unknown. Read it with `depth_at`.
 
