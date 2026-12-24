@@ -15,6 +15,7 @@ from ffglomap.data.dataset import Dataset
 class IMC2021(Dataset):
     name = "imc2021"
     position_accuracy = 0.0
+    shared_focal = False
 
     def _root(self, scene: str) -> Path:
         return super()._root(scene) / "set_100"
@@ -24,6 +25,12 @@ class IMC2021(Dataset):
         All images of a landmark, not only those of one bag.
         """
         return sorted(p.name for p in self.image_dir(scene).glob("*.jpg"))
+
+    def units(self, scene: str) -> list[str]:
+        """
+        The official bags of 25 images, e.g. 'british_museum/25bag_003'. There are smaller ones too.
+        """
+        return sorted(f"{scene}/{p.stem}" for p in (self._root(scene) / "sub_set").glob("25bag_*.txt"))
 
     def load_data(self, unit: str) -> pycolmap.Reconstruction:
         """

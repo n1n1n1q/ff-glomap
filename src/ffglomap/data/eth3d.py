@@ -14,9 +14,13 @@ from ffglomap.data.dataset import Dataset
 class ETH3D(Dataset):
     name = "eth3d"
     position_accuracy = 0.001
+    shared_focal = True
 
     def image_names(self, scene: str) -> list[str]:
         return sorted(img.name for img in self.load_data(scene).images.values())
+
+    def units(self, scene: str) -> list[str]:
+        return [scene]
 
     def load_data(self, unit: str) -> pycolmap.Reconstruction:
         return pycolmap.Reconstruction(str(self._root(unit) / "dslr_calibration_undistorted"))

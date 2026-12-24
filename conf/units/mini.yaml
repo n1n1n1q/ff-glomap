@@ -1,0 +1,10 @@
+# The small set. Two bags per dev landmark, drawn with random.Random(2026).sample over the sorted bag names, landmarks
+# in sorted order.
+eth3d: [courtyard, terrains]
+imc2021:
+  - british_museum/25bag_003
+  - british_museum/25bag_010
+  - florence_cathedral_side/25bag_016
+  - florence_cathedral_side/25bag_020
+  - mount_rushmore/25bag_003
+  - mount_rushmore/25bag_007

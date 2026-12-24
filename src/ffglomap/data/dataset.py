@@ -21,6 +21,7 @@ class Dataset(ABC):
 
     name: str
     position_accuracy: float
+    shared_focal: bool  # whether all images of a scene were taken with one focal length
     _splits = json.loads((Path(__file__).parent / "split.json").read_text())
 
     def __init__(self, path: Path, allow_test: bool = False) -> None:
@@ -66,5 +67,13 @@ class Dataset(ABC):
         pass
 
     @abstractmethod
-    def load_data(self, unit) -> pycolmap.Reconstruction:
-        pass
+    def units(self, scene: str) -> list[str]:
+        """
+        The image sets of a scene that are reconstructed and scored on their own.
+        """
+
+    @abstractmethod
+    def load_data(self, unit: str) -> pycolmap.Reconstruction:
+        """
+        Ground truth of one of the `units` of a scene.
+        """

@@ -1,0 +1,19 @@
+# Settings of scripts/depth.py. Change any of them on the command line: dataset=eth3d 'scenes=[courtyard]'
+defaults:
+  - machine: mac
+  - _self_
+  # Hydra makes a folder and a log file for every run by default. We only want our own files.
+  - override hydra/hydra_logging: disabled
+  - override hydra/job_logging: disabled
+
+dataset: ???       # eth3d or imc2021
+scenes: null       # ETH3D scenes or IMC2021 landmarks; null: all dev scenes
+allow_test: false  # test scenes only at the very end, see the protocol
+output: ${machine.work}/moge2/${dataset}
+
+long_side: 1600    # larger images are shrunk first; the network shrinks them further anyway
+
+hydra:
+  output_subdir: null
+  run:
+    dir: .

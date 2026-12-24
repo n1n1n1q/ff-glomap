@@ -1,3 +1,4 @@
 # Folders on one computer. For another one, add a file here and choose it with machine=<name>
 datasets: ${oc.env:HOME}/Datasets  # shared between projects, only read
 work: ${oc.env:HOME}/Thesis/work   # everything we write
+workers: 12                         # processes for work on the CPU

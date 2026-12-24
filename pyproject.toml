@@ -51,6 +51,7 @@ poselib = ["cmake", "ninja"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["."]  # for experiments/ and eval/
 markers = ["data: needs the datasets on disk (skipped when they are missing)"]
 
 [tool.ruff]

@@ -1,0 +1,20 @@
+# Settings of experiments/two_poses.py. Change any of them on the command line: units=mini
+defaults:
+  - machine: mac
+  - units: dev  # or mini
+  - _self_
+  # Hydra makes a folder and a log file for every run by default. We only want our own files.
+  - override hydra/hydra_logging: disabled
+  - override hydra/job_logging: disabled
+
+poses: ${machine.work}/poses  # from scripts/poses.py
+output: ${machine.work}/experiments/two_poses.csv
+
+# COLMAP's default check. A pair is scored if D or C passes it.
+min_inliers: 15
+min_inlier_ratio: 0.25
+
+hydra:
+  output_subdir: null
+  run:
+    dir: .
