@@ -1,0 +1,16 @@
+# Settings of eval/pose_auc.py. Change any of them on the command line: scene=courtyard
+defaults:
+  - machine: mac
+  - _self_
+  # Hydra makes a folder and a log file for every run by default. Scoring only prints.
+  - override hydra/hydra_logging: disabled
+  - override hydra/job_logging: disabled
+
+dataset: ???  # eth3d or imc2021
+scene: ???    # e.g. courtyard or british_museum/25bag_003
+sparse: ???   # folder with the models 0/, 1/, ...
+
+hydra:
+  output_subdir: null
+  run:
+    dir: .

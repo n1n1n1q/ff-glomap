@@ -1,0 +1,20 @@
+# Settings of scripts/match.py. Change any of them on the command line: dataset=eth3d 'scenes=[courtyard]'
+defaults:
+  - machine: mac
+  - _self_
+  # Hydra makes a folder and a log file for every run by default. The databases are the only output.
+  - override hydra/hydra_logging: disabled
+  - override hydra/job_logging: disabled
+
+dataset: ???       # eth3d or imc2021
+scenes: null       # ETH3D scenes or IMC2021 landmarks; null: all dev scenes
+allow_test: false  # test scenes only at the very end, see the protocol
+output: ${machine.work}/matches/${dataset}
+
+keypoints: 4096    # per image, as in DGSfM
+threshold: 0.1     # lowest matching score, LoMa's default and DGSfM's
+
+hydra:
+  output_subdir: null
+  run:
+    dir: .

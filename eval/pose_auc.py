@@ -1,19 +1,20 @@
 """
 Relative-pose AUC, as in COLMAP's own benchmark (benchmark/reconstruction/evaluation/utils.py, version 4.2.1).
+
+    python eval/pose_auc.py dataset=eth3d scene=courtyard sparse=<folder with the models 0/, 1/, ...>
 """
 
-from argparse import ArgumentParser
 from itertools import permutations
 from pathlib import Path
 
+import hydra
 import numpy as np
 import pycolmap
+from omegaconf import DictConfig
 
-from ffglomap.data import eth3d, imc2021
+from ffglomap.data import DATASETS
 
 THRESHOLDS = (1.0, 3.0, 5.0)  # degrees
-
-POSITION_ACCURACY = {"eth3d": 0.001, "imc2021": 0.0}
 
 
 def load_models(sparse_dir: Path) -> list[pycolmap.Reconstruction]:
@@ -89,23 +90,27 @@ def auc(errors: np.ndarray, thresholds=THRESHOLDS, min_error: float = 0.0) -> np
     return np.array(result)
 
 
-def score(dataset: str, gt: pycolmap.Reconstruction, models: list[pycolmap.Reconstruction]) -> np.ndarray:
+def score(
+    gt: pycolmap.Reconstruction, models: list[pycolmap.Reconstruction], position_accuracy: float
+) -> np.ndarray:
     """
     AUC@1/3/5 of one run on one scene or bag.
     """
-    accuracy = POSITION_ACCURACY[dataset]
-    return auc(pose_errors(gt, models, accuracy), min_error=accuracy)
+    return auc(pose_errors(gt, models, position_accuracy), min_error=position_accuracy)
+
+
+@hydra.main(version_base="1.3", config_path="../conf", config_name="pose_auc")
+def main(cfg: DictConfig) -> None:
+    if cfg.dataset not in DATASETS:
+        raise ValueError(f"dataset must be one of {list(DATASETS)}, not {cfg.dataset!r}")
+    if not Path(cfg.sparse).is_dir():
+        raise FileNotFoundError(f"no such folder: {cfg.sparse}")
+
+    data = DATASETS[cfg.dataset](cfg.machine.datasets)
+    gt = data.load_data(cfg.scene)
+    for t, a in zip(THRESHOLDS, score(gt, load_models(cfg.sparse), data.position_accuracy), strict=True):
+        print(f"AUC@{t:g}: {a:.2f}")
 
 
 if __name__ == "__main__":
-    parser = ArgumentParser(description="Score one run.")
-    parser.add_argument("--dataset", choices=POSITION_ACCURACY, required=True)
-    parser.add_argument("--scene", required=True, help="e.g. courtyard or british_museum/25bag_003")
-    parser.add_argument("--sparse", type=Path, required=True, help="folder with the models 0/, 1/, ...")
-    args = parser.parse_args()
-    if not args.sparse.is_dir():
-        parser.error(f"no such folder: {args.sparse}")
-
-    gt = eth3d.load_scene(args.scene) if args.dataset == "eth3d" else imc2021.load_bag(args.scene)
-    for t, a in zip(THRESHOLDS, score(args.dataset, gt, load_models(args.sparse)), strict=True):
-        print(f"AUC@{t:g}: {a:.2f}")
+    main()
